@@ -119,27 +119,27 @@ def test2(func):
     return wrapper
 
 
-# @test1
-# @test2
-# def add(x,y):
-#     result = x + y
-#     print(f'相加的结果是{result}')
-#     return result
-
-
-# result = add(1, 2)
-# print(result)
-
-# 上述函数装饰器可等价与下列代码
-def add(x, y):
+@test1
+@test2
+def add(x,y):
     result = x + y
     print(f'相加的结果是{result}')
     return result
 
 
-wrapper_test2 = test2(add)  # 打印：我是test2装饰器
-add = test1(wrapper_test2)  # 打印：我是test1装饰器
-
-# 调用包装后的函数
 result = add(1, 2)
 print(result)
+
+# 上述函数装饰器可等价与下列代码
+# def add(x, y):
+#     result = x + y
+#     print(f'相加的结果是{result}')
+#     return result
+#
+#
+# wrapper_test2 = test2(add)  # 打印：我是test2装饰器
+# add = test1(wrapper_test2)  # 打印：我是test1装饰器
+#
+# # 调用包装后的函数
+# result = add(1, 2)
+# print(result)
