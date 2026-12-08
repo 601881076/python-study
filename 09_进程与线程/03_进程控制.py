@@ -1,6 +1,7 @@
 """
 进程控制
 """
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 """lock"""
 # import os
@@ -79,3 +80,80 @@ join 控制
 #     # p1.join() # 让主进程等 p1 进程执行完毕后，主进程再继续执行。
 #     # p2.join() # 让主进程等 p2 进程执行完毕后，主进程再继续执行。
 #     print('我是主进程中的【最后一行】打印')
+
+
+"""守护进程"""
+# import os
+# import time
+# from multiprocessing import Process
+#
+#
+# def monitor():
+#     while True:
+#         try:
+#             with open('log.txt', 'r', encoding='utf-8') as file:
+#                 lines = sum(1 for _ in file)
+#         except FileNotFoundError:
+#             lines = 0
+#         print(f'我是【守护进程({os.getpid()})】，log.txt 共有{lines}行')
+#         time.sleep(1)
+#
+#
+# def test():
+#     for index in range(30):
+#         print(f'我是test({os.getpid()})')
+#         time.sleep(1)
+#
+#
+# if __name__ == '__main__':
+#     print(f'我是主进程({os.getpid()})中的【第一行】代码')
+#
+#     p1 = Process(target=monitor, daemon=True)
+#     p2 = Process(target=test)
+#
+#     p1.start()
+#     p2.start()
+#
+#     # 向文件中写入数据
+#     with open('log.txt', 'a', encoding='utf-8') as file:
+#         for index in range(10):
+#             file.write(f'尚硅谷{index}\n')
+#             file.flush()
+#             time.sleep(1)
+#
+#     print(f'我是主进程({os.getpid()})中的【最后一行】代码')
+
+
+"""进程之间不共享内存"""
+# 进程之间不共享内存，因此也就不共享任何变量。
+# from multiprocessing import Process
+# num = 100
+# names = []
+#
+# def test1():
+#     global num, names
+#     num += 10
+#     names.append('张三')
+#     print(f'我是 test1 进程，操作之后的num是{num}，操作之后的names是{names}')
+#
+# def test2():
+#     global num, names
+#     num -= 10
+#     names.append('李四')
+#     print(f'我是 test2 进程，操作之后的num是{num}，操作之后的names是{names}')
+#
+# if __name__ == "__main__":
+#     print('主进程中的【第一行】代码')
+#     p1 = Process(target=test1)
+#     p2 = Process(target=test2)
+#
+#     p1.start()
+#     p2.start()
+#
+#     p1.join()
+#     p2.join()
+#     print('主进程中的【最后一行】代码', num, names)
+
+
+
+
